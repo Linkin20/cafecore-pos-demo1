@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CafeCore POS — Cafe & Restaurant Management System (C# WinForms & SQL Server)</title>
+    <style>
+        :root {
+            --bg-primary: #0f1115;
+            --bg-secondary: #171a21;
+            --bg-card: #1e222b;
+            --accent-gold: #d4a359;
+            --accent-gold-hover: #e5b66b;
+            --text-main: #f3f4f6;
+            --text-muted: #9ca3af;
+            --border-color: #2d3340;
+            --success: #10b981;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-primary);
+            color: var(--text-main);
+            line-height: 1.6;
+        }
+
+        /* Header / Navbar */
+        header {
+            background-color: rgba(23, 26, 33, 0.95);
+            border-bottom: 1px solid var(--border-color);
+            padding: 16px 5%;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            backdrop-filter: blur(8px);
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+        }
+
+        .logo span {
+            color: var(--accent-gold);
+        }
+
+        nav a {
+            color: var(--text-muted);
+            text-decoration: none;
+            margin-left: 24px;
+            font-size: 0.95rem;
+            transition: color 0.2s;
+        }
+
+        nav a:hover {
+            color: var(--accent-gold);
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 70px 5% 50px;
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1.1fr 0.9fr;
+            gap: 40px;
+            align-items: center;
+        }
+
+        .badge {
+            display: inline-block;
+            background: rgba(212, 163, 89, 0.15);
+            color: var(--accent-gold);
+            border: 1px solid rgba(212, 163, 89, 0.4);
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 18px;
+        }
+
+        .hero h1 {
+            font-size: 2.6rem;
+            line-height: 1.2;
+            margin-bottom: 18px;
+        }
+
+        .hero h1 span {
+            color: var(--accent-gold);
+        }
+
+        .hero p {
+            color: var(--text-muted);
+            font-size: 1.1rem;
+            margin-bottom: 28px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 14px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-weight: 600;
+            text-decoration: none;
+            cursor: pointer;
+            transition: all 0.2s;
+            border: none;
+            font-size: 0.95rem;
+        }
+
+        .btn-primary {
+            background-color: var(--accent-gold);
+            color: #111;
+        }
+
+        .btn-primary:hover {
+            background-color: var(--accent-gold-hover);
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background-color: var(--bg-card);
+            color: var(--text-main);
+            border: 1px solid var(--border-color);
+        }
+
+        .btn-secondary:hover {
+            border-color: var(--accent-gold);
+        }
+
+        .hero-preview {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 12px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+        }
+
+        .hero-preview img {
+            width: 100%;
+            border-radius: 8px;
+            display: block;
+        }
+
+        /* Section Common */
+        section {
+            padding: 60px 5%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 45px;
+        }
+
+        .section-title h2 {
+            font-size: 2rem;
+            margin-bottom: 10px;
+        }
+
+        .section-title p {
+            color: var(--text-muted);
+        }
+
+        /* Interactive Screenshot Gallery */
+        .gallery-tabs {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 24px;
+        }
+
+        .tab-btn {
+            background: var(--bg-card);
+            color: var(--text-muted);
+            border: 1px solid var(--border-color);
+            padding: 10px 18px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.2s;
+        }
+
+        .tab-btn.active, .tab-btn:hover {
+            background: var(--accent-gold);
+            color: #111;
+            border-color: var(--accent-gold);
+        }
+
+        .gallery-display {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 18px;
+            text-align: center;
+        }
+
+        .gallery-display img {
+            max-width: 100%;
+            max-height: 560px;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+            cursor: zoom-in;
+        }
+
+        .gallery-caption {
+            margin-top: 14px;
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        /* Features Grid */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+            gap: 22px;
+        }
+
+        .feature-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            padding: 24px;
+            transition: border-color 0.2s;
+        }
+
+        .feature-card:hover {
+            border-color: var(--accent-gold);
+        }
+
+        .feature-icon {
+            font-size: 1.6rem;
+            margin-bottom: 12px;
+            color: var(--accent-gold);
+        }
+
+        .feature-card h3 {
+            font-size: 1.15rem;
+            margin-bottom: 8px;
+        }
+
+        .feature-card p {
+            color: var(--text-muted);
+            font-size: 0.92rem;
+        }
+
+        /* Tech Stack & Credentials Box */
+        .info-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 24px;
+        }
+
+        .info-box {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 28px;
+        }
+
+        .info-box h3 {
+            color: var(--accent-gold);
+            margin-bottom: 16px;
+            font-size: 1.25rem;
+        }
+
+        .info-list {
+            list-style: none;
+        }
+
+        .info-list li {
+            padding: 8px 0;
+            border-bottom: 1px solid rgba(45, 51, 64, 0.6);
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.95rem;
+        }
+
+        .info-list li:last-child {
+            border-bottom: none;
+        }
+
+        .code-pill {
+            background: var(--bg-primary);
+            border: 1px solid var(--border-color);
+            padding: 2px 10px;
+            border-radius: 6px;
+            font-family: Consolas, monospace;
+            color: var(--accent-gold);
+        }
+
+        /* Modal Lightbox */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 999;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.9);
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .modal img {
+            max-width: 95%;
+            max-height: 92vh;
+            border-radius: 8px;
+            border: 1px solid var(--accent-gold);
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 30px 5%;
+            border-top: 1px solid var(--border-color);
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            margin-top: 40px;
+        }
+
+        @media (max-width: 850px) {
+            .hero, .info-grid {
+                grid-template-columns: 1fr;
+            }
+            .hero h1 {
+                font-size: 2rem;
+            }
+            nav {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">CafeCore <span>POS</span></div>
+        <nav>
+            <a href="#preview">Live Screenshots</a>
+            <a href="#features">Features</a>
+            <a href="#specs">Tech Specs & Demo Login</a>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <div class="hero">
+        <div>
+            <span class="badge">C# WinForms &amp; SQL Server Source Code</span>
+            <h1>Modern Desktop <span>POS System</span> for Cafes &amp; Restaurants</h1>
+            <p>Streamline daily counter orders, per-cashier table locking, shift cash reconciliation, Z-reports, and 80mm thermal receipt printing — built with pure .NET controls and zero paid third-party dependencies.</p>
+            <div class="hero-buttons">
+                <a href="#preview" class="btn btn-primary">Explore UI Screenshots</a>
+                <a href="#specs" class="btn btn-secondary">System Specs &amp; Default PIN</a>
+            </div>
+        </div>
+        <div class="hero-preview">
+            <img src="screenshots/POS.png" alt="CafeCore POS Main Screen" onerror="this.src='Preview.jpg'">
+        </div>
+    </div>
+
+    <!-- Interactive Screenshot Preview -->
+    <section id="preview">
+        <div class="section-title">
+            <h2>Interactive Interface Preview</h2>
+            <p>Click any module tab below to inspect the application screens (click image to zoom)</p>
+        </div>
+
+        <div class="gallery-tabs">
+            <button class="tab-btn active" onclick="showScreen('screenshots/POS.png', 'Touch-Friendly POS Screen — Fast category filtering, instant cart calculation, and checkout.', this)">POS &amp; Cart</button>
+            <button class="tab-btn" onclick="showScreen('screenshots/Login.png', 'Dynamic User Login — Fast PIN authentication via on-screen numeric keypad or keyboard.', this)">PIN Keypad Login</button>
+            <button class="tab-btn" onclick="showScreen('screenshots/Table.png', 'Table Management — Real-time table status with per-cashier table locking.', this)">Tables</button>
+            <button class="tab-btn" onclick="showScreen('screenshots/Shift.png', 'Cashier Shifts & Z-Reports — Track opening cash float, shift sales, and closing reconciliation.', this)">Shifts &amp; Z-Report</button>
+            <button class="tab-btn" onclick="showScreen('screenshots/Products.png', 'Products & Categories — Add, edit, and organize menu items and pricing.', this)">Products</button>
+            <button class="tab-btn" onclick="showScreen('screenshots/Reports.png', 'Sales & Revenue Reports — Filter historical transactions by date or shift with printable summaries.', this)">Reports</button>
+            <button class="tab-btn" onclick="showScreen('screenshots/Settings.png', 'System Settings — Configure 80mm thermal printer, receipt header, language, and staff PINs.', this)">Settings</button>
+        </div>
+
+        <div class="gallery-display">
+            <img id="active-screen" src="screenshots/POS.png" alt="CafeCore POS Module Preview" onclick="openLightbox(this.src)">
+            <div id="screen-caption" class="gallery-caption">Touch-Friendly POS Screen — Fast category filtering, instant cart calculation, and checkout.</div>
+        </div>
+    </section>
+
+    <!-- Key Features -->
+    <section id="features">
+        <div class="section-title">
+            <h2>Built for Speed &amp; Clean Customization</h2>
+            <p>Everything needed to run a cafe, coffee shop, or restaurant out of the box</p>
+        </div>
+
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon">&#9889;</div>
+                <h3>Fast Touch POS &amp; Cart</h3>
+                <p>Quick category tabs, responsive item cards, instant quantity updates, and streamlined checkout workflow.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">&#128274;</div>
+                <h3>Per-Cashier Table Locking</h3>
+                <p>Track available and occupied tables in real time while preventing simultaneous order conflicts across cashiers.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">&#128202;</div>
+                <h3>Shifts &amp; Z-Reports</h3>
+                <p>Open and close cashier register shifts with opening float tracking, cash discrepancy checks, and Z-report summaries.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">&#128424;</div>
+                <h3>80mm Thermal Printing</h3>
+                <p>Native support for standard 80mm POS thermal receipt printers (e.g., GP-80300 Series) with customizable headers.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">&#128273;</div>
+                <h3>Role-Based PIN Login</h3>
+                <p>Dynamic user cards with an on-screen numeric keypad for fast PIN entry and separate Admin/Cashier permissions.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">&#128736;</div>
+                <h3>Zero Paid Dependencies</h3>
+                <p>100% pure C# WinForms architecture—no DevExpress or paid UI suites required to compile and customize.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Technical Specs & Default Credentials -->
+    <section id="specs">
+        <div class="info-grid">
+            <div class="info-box">
+                <h3>Technical Specifications</h3>
+                <ul class="info-list">
+                    <li><span>Language &amp; UI</span> <span class="code-pill">C# WinForms</span></li>
+                    <li><span>Target Framework</span> <span class="code-pill">.NET Framework 4.7.2+</span></li>
+                    <li><span>Database Engine</span> <span class="code-pill">SQL Server / Express</span></li>
+                    <li><span>Supported IDE</span> <span class="code-pill">Visual Studio 2019 / 2022</span></li>
+                    <li><span>Receipt Format</span> <span class="code-pill">80mm Thermal POS</span></li>
+                    <li><span>Included Assets</span> <span class="code-pill">Source + .sql + PDF Guide</span></li>
+                </ul>
+            </div>
+
+            <div class="info-box">
+                <h3>Default Setup &amp; Login Credentials</h3>
+                <ul class="info-list">
+                    <li><span>Database Name</span> <span class="code-pill">CafePOS_DB</span></li>
+                    <li><span>Default Instance</span> <span class="code-pill">.\SQLEXPRESS</span></li>
+                    <li><span>Default Username</span> <span class="code-pill">Admin</span></li>
+                    <li><span>Default PinCode</span> <span class="code-pill">1234</span></li>
+                    <li><span>Role</span> <span class="code-pill">Administrator</span></li>
+                    <li><span>Documentation</span> <span class="code-pill">Documentation.pdf</span></li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Lightbox Modal -->
+    <div id="lightbox" class="modal" onclick="this.style.display='none'">
+        <img id="lightbox-img" src="" alt="Full Size Preview">
+    </div>
+
+    <footer>
+        <p>CafeCore POS — Complete Cafe &amp; Restaurant Management System (C# WinForms &amp; SQL Server)</p>
+    </footer>
+
+    <script>
+        function showScreen(imgSrc, captionText, btnElement) {
+            document.getElementById('active-screen').src = imgSrc;
+            document.getElementById('screen-caption').textContent = captionText;
+
+            const buttons = document.querySelectorAll('.tab-btn');
+            buttons.forEach(btn => btn.classList.remove('active'));
+            btnElement.classList.add('active');
+        }
+
+        function openLightbox(src) {
+            document.getElementById('lightbox-img').src = src;
+            document.getElementById('lightbox').style.display = 'flex';
+        }
+    </script>
+</body>
+</html>
